@@ -8,18 +8,66 @@ require_once __DIR__ . '/salsas.php';
 
 $repo = new KebabRepositorio(conectar());
 $productos = $repo->listarProductos();
-// Leer las dos cookies y aplicar los valores por defecto.
-// Convertir la cookie de favoritos mediante json_decode(..., true).
+
+$salsaActual = 'Yogur';
+if (isset($_COOKIE['kebab_salsa']) && is_string($_COOKIE['kebab_salsa']) && in_array($_COOKIE['kebab_salsa'], $salsas, true)) {
+    $salsaActual = $_COOKIE['kebab_salsa'];
+}
+
+$idsValidos = [];
+foreach ($productos as $p) {
+    $idsValidos[(int) $p['id']] = true;
+}
+
+$favoritosActuales = [];
+if (isset($_COOKIE['kebab_favoritos']) && is_string($_COOKIE['kebab_favoritos'])) {
+    $decodificado = json_decode($_COOKIE['kebab_favoritos'], true);
+    if (is_array($decodificado)) {
+        foreach ($decodificado as $item) {
+            if (is_int($item) || (is_string($item) && ctype_digit($item))) {
+                $id = (int) $item;
+                if (isset($idsValidos[$id])) {
+                    $favoritosActuales[] = $id;
+                }
+            } else {
+                $favoritosActuales = [];
+                break;
+            }
+        }
+        $favoritosActuales = array_values(array_unique($favoritosActuales));
+    }
+}
+$favoritosSet = array_flip($favoritosActuales);
 ?>
 <!doctype html>
 <html lang="es">
 <head><meta charset="utf-8"><title>Mis preferencias</title></head>
 <body>
     <h1>Mis preferencias</h1>
-    <!-- Crear formulario POST a guardar_preferencias.php.
-         Salsa habitual: select name="salsa" con $salsas.
-         Favoritos: una casilla por producto, name="favoritos[]" y value=id.
-         Recuperar selecciones previas con las cookies. -->
+    <form action="guardar_preferencias.php" method="post">
+        <p>
+            <label>Salsa habitual:
+                <select name="salsa" required>
+                    <?php foreach ($salsas as $s): ?>
+                        <option value="<?= e($s) ?>" <?= $s === $salsaActual ? 'selected' : '' ?>>
+                            <?= e($s) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+        </p>
+        <fieldset>
+            <legend>Productos favoritos</legend>
+            <?php foreach ($productos as $prod): ?>
+                <?php $idProd = (int) $prod['id']; ?>
+                <label style="display:block;">
+                    <input type="checkbox" name="favoritos[]" value="<?= e((string) $idProd) ?>" <?= isset($favoritosSet[$idProd]) ? 'checked' : '' ?>>
+                    <?= e((string) $prod['nombre']) ?> (<?= e((string) $prod['categoria']) ?>)
+                </label>
+            <?php endforeach; ?>
+        </fieldset>
+        <p><button type="submit">Guardar preferencias</button></p>
+    </form>
     <p><a href="panel.php">Volver al panel</a></p>
 </body>
 </html>

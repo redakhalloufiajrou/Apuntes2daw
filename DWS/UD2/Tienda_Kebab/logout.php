@@ -18,13 +18,15 @@ if (ini_get('session.use_cookies')) {
     ]);
 }
 session_destroy();
+
+$opcionesBorrarCookie = [
+    'expires' => time() - 3600,
+    'path' => '/',
+    'httponly' => true,
+    'samesite' => 'Lax',
+];
+setcookie('kebab_salsa', '', $opcionesBorrarCookie);
+setcookie('kebab_favoritos', '', $opcionesBorrarCookie);
+
 header('Location: login.php');
 exit;
-
-// Iniciar la sesión y dejar $_SESSION vacío.
-// Eliminar la cookie de identificación PHP con los mismos parámetros
-// de ruta/dominio usados por la sesión y caducidad en el pasado.
-// Ejecutar session_destroy().
-// Eliminar TAMBIÉN kebab_salsa y kebab_favoritos con path=/,
-// caducidad pasada y los mismos parámetros usados al crearlas.
-// Redirigir a login.php y terminar.

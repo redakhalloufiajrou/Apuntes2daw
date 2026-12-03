@@ -31,7 +31,7 @@ if (!is_string($correoRaw) || !is_string($claveRaw) || $correoRaw === '' || $cla
     mostrarErrorAcceso();
 }
 
-$correoNormalizado = mb_strtolower(trim($correoRaw), 'UTF-8');
+$correoNormalizado = strtolower(trim($correoRaw));
 $nombre = autenticar($correoNormalizado, $claveRaw);
 
 if ($nombre === null) {
@@ -43,7 +43,6 @@ $_SESSION['kebab_usuario'] = [
     'nombre' => $nombre,
     'correo' => $correoNormalizado,
 ];
-$_SESSION['nombre'] = $nombre;
 
 header('Location: panel.php');
 exit;

@@ -10,10 +10,32 @@ require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/KebabRepositorio.php';
 require_once __DIR__ . '/salsas.php';
 
-// Leer los cuatro campos POST y validarlos en el servidor:
-// cliente no vacío y hasta 60 bytes; producto_id entero positivo,
-// que exista en producto; cantidad entera 1..5;
-// salsa exactamente igual a una de $salsas.
-// Ante cualquier error, salir con "Datos de pedido no válidos."
-// Si son válidos, crear el repositorio, comprobar buscarProducto(),
-// guardar con guardarPedido() y redirigir a panel.php.
+$cliente = trim((string) ($_POST['cliente'] ?? ''));
+$productoIdRaw = $_POST['producto_id'] ?? null;
+$cantidadRaw = $_POST['cantidad'] ?? null;
+$salsa = (string) ($_POST['salsa'] ?? '');
+
+$productoId = filter_var($productoIdRaw, FILTER_VALIDATE_INT);
+$cantidad = filter_var($cantidadRaw, FILTER_VALIDATE_INT);
+
+if (
+    $cliente === '' ||
+    strlen($cliente) > 60 ||
+    $productoId === false ||
+    $productoId <= 0 ||
+    $cantidad === false ||
+    $cantidad < 1 ||
+    $cantidad > 5 ||
+    !in_array($salsa, $salsas, true)
+) {
+    exit('Datos de pedido no válidos.');
+}
+
+$repo = new KebabRepositorio(conectar());
+if ($repo->buscarProducto($productoId) === null) {
+    exit('Datos de pedido no válidos.');
+}
+
+$repo->guardarPedido($cliente, $productoId, $cantidad, $salsa);
+header('Location: panel.php');
+exit;

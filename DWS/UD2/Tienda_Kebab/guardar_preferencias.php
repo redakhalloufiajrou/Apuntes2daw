@@ -10,9 +10,43 @@ require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/KebabRepositorio.php';
 require_once __DIR__ . '/salsas.php';
 
-// Leer salsa y favoritos[] del formulario (si no hay checkbox, usar []).
-// Validar salsa y cada ID de favorito contra la tabla producto.
-// Convertir los favoritos a IDs enteros, sin duplicados.
-// Crear las cookies kebab_salsa y kebab_favoritos (esta última con
-// json_encode($favoritos)) con caducidad de 7 días, path=/, httponly y samesite=Lax.
-// Redirigir a panel.php.
+$salsa = $_POST['salsa'] ?? '';
+if (!is_string($salsa) || !in_array($salsa, $salsas, true)) {
+    exit('Preferencias no válidas.');
+}
+
+$favoritosRaw = $_POST['favoritos'] ?? [];
+if (!is_array($favoritosRaw)) {
+    exit('Preferencias no válidas.');
+}
+
+$repo = new KebabRepositorio(conectar());
+$productos = $repo->listarProductos();
+$idsValidos = [];
+foreach ($productos as $p) {
+    $idsValidos[(int) $p['id']] = true;
+}
+
+$favoritos = [];
+foreach ($favoritosRaw as $fav) {
+    $idInt = filter_var($fav, FILTER_VALIDATE_INT);
+    if ($idInt === false || !isset($idsValidos[$idInt])) {
+        exit('Preferencias no válidas.');
+    }
+    $favoritos[] = $idInt;
+}
+
+$favoritos = array_values(array_unique($favoritos));
+
+$opcionesCookie = [
+    'expires' => time() + (7 * 24 * 60 * 60),
+    'path' => '/',
+    'httponly' => true,
+    'samesite' => 'Lax',
+];
+
+setcookie('kebab_salsa', $salsa, $opcionesCookie);
+setcookie('kebab_favoritos', json_encode($favoritos), $opcionesCookie);
+
+header('Location: panel.php');
+exit;
