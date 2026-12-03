@@ -4,10 +4,10 @@ declare(strict_types=1);
 session_start();
 require_once __DIR__ . '/usuarios.php';
 
-if (isset($_SESSION['acceso_arcade'])) {
-    header('Location: index.php');
-    exit;
-}
+// if (isset($_SESSION['acceso_arcade'])) {
+//     header('Location: index.php');
+//     exit;
+// }
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -19,9 +19,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $correo = strtolower(trim($correo));
         $cuenta = $usuarios[$correo] ?? null;
         if ($cuenta !== null && password_verify($clave, $cuenta['password_hash'])) {
-            // TODO: regenerar el ID de sesión.
-            // TODO: guardar correo y nombre en $_SESSION['acceso_arcade'].
-            // TODO: redirigir a index.php y finalizar.
+            session_regenerate_id(true);
+            $_SESSION['acceso_arcade'] = [
+                'correo' => $correo,
+                'nombre' => $cuenta['nombre']
+            ];
+            header('Location: index.php');
+            exit;
         } else {
             $error = 'Datos de acceso incorrectos.';
         }

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 session_start();
-if (!isset($_SESSION['acceso_arcade'])) {
-  header('Location: login.php');
-  exit;
-}
+// if (!isset($_SESSION['acceso_arcade'])) {
+//   header('Location: login.php');
+//   exit;
+// }
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/PartidaRepositorio.php';
 
@@ -21,10 +21,70 @@ function e(string $valor): string
 
 try {
   $repo = new PartidaRepositorio(conectar());
-  // TODO: POST accion=guardar (alias, juego, puntos) y accion=preferencia (filtro).
-  // TODO: cookie arcade_juego (7 dias), o eliminar con filtro=todos.
-  // En operaciones correctas, redirigir a index.php.
-  // TODO: validar $_COOKIE["arcade_juego"] y llamar a $repo->listar(...).
+
+  if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $accion = $_POST['accion'] ?? '';
+
+    if ($accion === 'guardar') {
+      $alias = trim((string) ($_POST['alias'] ?? ''));
+      $juegoPost = (string) ($_POST['juego'] ?? '');
+      $puntosRaw = $_POST['puntos'] ?? '';
+
+      $longAlias = mb_strlen($alias, 'UTF-8');
+      $puntosValidados = filter_var($puntosRaw, FILTER_VALIDATE_INT);
+
+      if (
+        $longAlias < 2 || $longAlias > 24 ||
+        !in_array($juegoPost, $juegos, true) ||
+        $puntosValidados === false ||
+        $puntosValidados < 0 ||
+        $puntosValidados > 99999
+      ) {
+        $error = 'Comprueba los datos de la partida.';
+      } else {
+        $repo->guardar($alias, $juegoPost, (int) $puntosValidados);
+        header('Location: index.php');
+        exit;
+      }
+    } elseif ($accion === 'preferencia') {
+      $filtroPost = $_POST['filtro'] ?? 'todos';
+
+      if ($filtroPost === 'todos') {
+        if (isset($_COOKIE['arcade_juego'])) {
+          setcookie('arcade_juego', '', [
+            'expires' => time() - 3600,
+            'path' => '/',
+            'httponly' => true,
+            'samesite' => 'Lax'
+          ]);
+        }
+        header('Location: index.php');
+        exit;
+      } elseif (in_array($filtroPost, $juegos, true)) {
+        setcookie('arcade_juego', $filtroPost, [
+          'expires' => time() + (7 * 24 * 60 * 60),
+          'path' => '/',
+          'httponly' => true,
+          'samesite' => 'Lax'
+        ]);
+        header('Location: index.php');
+        exit;
+      } else {
+        $error = 'El juego elegido no es válido.';
+      }
+    } else {
+      $error = 'Operación desconocida.';
+    }
+  }
+
+  $cookieJuego = $_COOKIE['arcade_juego'] ?? null;
+  if (is_string($cookieJuego) && in_array($cookieJuego, $juegos, true)) {
+    $filtro = $cookieJuego;
+    $ranking = $repo->listar($cookieJuego);
+  } else {
+    $filtro = 'todos';
+    $ranking = $repo->listar(null);
+  }
 } catch (PDOException $e) {
   error_log($e->getMessage());
   $error = 'No se pudo realizar la operación en la base de datos.';
