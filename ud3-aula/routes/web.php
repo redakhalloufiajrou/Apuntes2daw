@@ -1,5 +1,5 @@
 <?php
-
+use App\Http\Controllers\TallerController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -25,3 +25,9 @@ return 'Ficha número ' . $id;
 Route::get('/enlaces', function () {
 return view('enlaces');
 });
+
+Route::get('/talleres', [TallerController::class, 'index'])
+->name('talleres.index');
+
+Route::get('/talleres/{id}', [TallerController::class, 'detalle'])
+->name('talleres.detalle');
