@@ -1,0 +1,569 @@
+:root {
+    --color-amarillo: #fbd015;
+    --color-coral: #ff6944;
+    --color-lila: #bca6ff;
+    --color-blanco: #ffffff;
+    --color-negro: #141414;
+    --color-gris-suave: #cccccc;
+    --color-gris-placeholder: #7a7a7a;
+    --color-focus: #fffdf5;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--color-negro);
+    background-color: var(--color-blanco);
+    overflow-x: hidden;
+}
+
+header#header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background-color: var(--color-blanco);
+    border-bottom: 2px solid var(--color-negro);
+    padding: 18px 40px;
+    gap: 24px;
+}
+
+header#header .logo a {
+    font-family: 'Anton', 'Oswald', Impact, sans-serif;
+    font-size: 2rem;
+    font-weight: 400;
+    text-decoration: none;
+    text-transform: uppercase;
+    color: var(--color-negro);
+}
+
+header#header .menu {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+header#header .menu a {
+    color: var(--color-negro);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+header#header .boton button {
+    border: 2px solid var(--color-negro);
+    background-color: var(--color-blanco);
+    color: var(--color-negro);
+    padding: 10px 20px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+header#header .boton button:hover {
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+}
+
+.banner {
+    width: 100%;
+    background-color: var(--color-amarillo);
+    padding: 52px 48px 64px;
+
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 48px;
+}
+
+.parte-izquierda {
+    max-width: 560px;
+}
+
+.parte-izquierda .marcado {
+    display: inline-block;
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    margin-bottom: 18px;
+    letter-spacing: 0.02em;
+}
+
+.parte-izquierda h1 {
+    font-family: 'Anton', 'Oswald', Impact, sans-serif;
+    font-size: clamp(3.4rem, 7.5vw, 6.2rem);
+    font-weight: 400;
+    line-height: 0.94;
+    text-transform: uppercase;
+    color: var(--color-negro);
+    margin-bottom: 24px;
+}
+
+.parte-izquierda>p:not(.marcado) {
+    max-width: 430px;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-negro);
+    margin-bottom: 28px;
+}
+
+.parte-izquierda button {
+    display: inline-block;
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 13px 24px;
+    border: 2px solid var(--color-negro);
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.parte-izquierda button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.parte-derecha {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.parte-derecha img {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    border: 2px solid var(--color-negro);
+}
+
+#opciones {
+    width: 100%;
+}
+
+.banner-pilares {
+    width: 100%;
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    font-family: 'Anton', 'Oswald', Impact, sans-serif;
+    font-size: clamp(1rem, 2.2vw, 1.75rem);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 16px 24px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 36px;
+}
+
+.banner-pilares .separador {
+    opacity: 0.85;
+    user-select: none;
+}
+
+.seccion-clases {
+    width: 100%;
+    background-color: var(--color-blanco);
+    padding: 68px 48px 80px;
+}
+
+.titulo-seccion {
+    font-family: 'Anton', 'Oswald', Impact, sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-negro);
+    margin-bottom: 34px;
+}
+
+.grid-clases {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.tarjeta-fuerza,
+.tarjeta-cardio,
+.tarjeta-movilidad,
+.tarjeta-equipo {
+    border: 2px solid var(--color-negro);
+    padding: 22px 20px 24px;
+    min-height: 330px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.14s ease;
+}
+
+.tarjeta-fuerza:hover,
+.tarjeta-cardio:hover,
+.tarjeta-movilidad:hover,
+.tarjeta-equipo:hover {
+    transform: translateY(-2px);
+}
+
+.tarjeta-fuerza {
+    background-color: var(--color-amarillo);
+}
+
+.tarjeta-cardio {
+    background-color: var(--color-coral);
+}
+
+.tarjeta-movilidad {
+    background-color: var(--color-lila);
+}
+
+.tarjeta-equipo {
+    background-color: var(--color-blanco);
+}
+
+.numero-clase {
+    font-family: 'Anton', 'Oswald', Impact, sans-serif;
+    font-size: 3rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--color-negro);
+}
+
+.contenido-inferior {
+    margin-top: 64px;
+}
+
+.nombre-clase {
+    font-family: 'Anton', 'Oswald', Impact, sans-serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--color-negro);
+    margin-bottom: 10px;
+}
+
+.descripcion-clase {
+    font-size: 0.88rem;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--color-negro);
+    margin-bottom: 16px;
+}
+
+.detalle-clase {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-negro);
+}
+
+.seccion-horario {
+    width: 100%;
+    background-color: var(--color-lila);
+    padding: 68px 48px 80px;
+}
+
+.seccion-horario .titulo-seccion {
+    max-width: 1200px;
+    margin: 0 auto 32px;
+}
+
+.tabla-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow-x: auto;
+}
+
+.tabla-horario {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    border: 2px solid var(--color-negro);
+    background-color: var(--color-blanco);
+}
+
+.tabla-horario th,
+.tabla-horario td {
+    border: 2px solid var(--color-negro);
+    padding: 18px 16px;
+    text-align: center;
+    font-size: 0.95rem;
+    width: 20%;
+}
+
+.tabla-horario thead th {
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    font-weight: 700;
+}
+
+.celda-hora {
+    background-color: var(--color-blanco);
+    font-weight: 700;
+}
+
+.clase-fuerza {
+    background-color: var(--color-amarillo);
+}
+
+.clase-cardio {
+    background-color: var(--color-coral);
+}
+
+.clase-movilidad {
+    background-color: var(--color-lila);
+}
+
+.clase-equipo {
+    background-color: var(--color-blanco);
+}
+
+.seccion-cuotas {
+    width: 100%;
+    background-color: var(--color-blanco);
+    padding: 68px 48px 80px;
+}
+
+.seccion-cuotas .titulo-seccion {
+    max-width: 1200px;
+    margin: 0 auto 34px;
+}
+
+.grid-cuotas {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.tarjeta-cuota {
+    background-color: var(--color-blanco);
+    border: 2px solid var(--color-negro);
+    padding: 32px 28px 34px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.tarjeta-destacada {
+    background-color: var(--color-amarillo);
+}
+
+.nombre-plan {
+    font-family: 'Anton', 'Oswald', Impact, sans-serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.bloque-precio {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.precio-cantidad {
+    font-family: 'Anton', 'Oswald', Impact, sans-serif;
+    font-size: 3.8rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.precio-periodo {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--color-negro);
+}
+
+.lista-beneficios {
+    list-style: none;
+    margin-bottom: 32px;
+    border-top: 2px solid var(--color-negro);
+}
+
+.lista-beneficios li {
+    padding: 14px 0;
+    font-size: 0.92rem;
+    font-weight: 400;
+    border-bottom: 2px solid var(--color-negro);
+}
+
+.lista-beneficios li:last-child {
+    border-bottom: none;
+}
+
+.btn-cuota {
+    display: block;
+    width: 100%;
+    padding: 14px 20px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    background-color: var(--color-blanco);
+    color: var(--color-negro);
+    border: 2px solid var(--color-negro);
+    transition: transform 0.12s ease;
+}
+
+.btn-cuota:hover {
+    transform: translateY(-2px);
+}
+
+.tarjeta-destacada .btn-cuota {
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+}
+
+.seccion-acceso {
+    width: 100%;
+    background-color: var(--color-coral);
+    padding: 72px 48px;
+
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.columna-texto {
+    max-width: 440px;
+    justify-self: end;
+    width: 100%;
+}
+
+.seccion-acceso .titulo-seccion {
+    max-width: none;
+    margin: 0 0 20px;
+    font-size: clamp(2.8rem, 5vw, 4rem);
+    line-height: 0.96;
+}
+
+.descripcion-seccion {
+    font-size: 0.98rem;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--color-negro);
+}
+
+.tarjeta-login {
+    background-color: var(--color-blanco);
+    border: 2px solid var(--color-negro);
+    padding: 36px 34px 32px;
+    width: 100%;
+    max-width: 440px;
+    justify-self: start;
+}
+
+.grupo-campo {
+    margin-bottom: 22px;
+}
+
+.grupo-campo label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--color-negro);
+}
+
+.grupo-campo input {
+    width: 100%;
+    padding: 13px 14px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--color-negro);
+    background-color: var(--color-blanco);
+    border: 2px solid var(--color-negro);
+    outline: none;
+}
+
+.grupo-campo input::placeholder {
+    color: var(--color-gris-placeholder);
+}
+
+.grupo-campo input:focus {
+    background-color: var(--color-focus);
+}
+
+.btn-entrar {
+    width: 100%;
+    padding: 15px 20px;
+    margin-top: 4px;
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    border: 2px solid var(--color-negro);
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.btn-entrar:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+.enlace-prueba {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-negro);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#footer {
+    width: 100%;
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    padding: 32px 48px;
+}
+
+#footer .contenido {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+#footer .contenido p:first-child {
+    font-family: 'Anton', 'Oswald', Impact, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+#footer .contenido p:last-child {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--color-gris-suave);
+}
