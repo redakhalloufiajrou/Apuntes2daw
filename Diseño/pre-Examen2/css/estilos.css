@@ -1,0 +1,204 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..600;1,400..600&display=swap');
+
+:root {
+    --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: var(--font-serif);
+}
+
+a {
+    text-decoration: none;
+}
+
+header#header{
+    background-color: #1d4030;
+    display: flex;
+    justify-content: space-between;
+    padding: 40px 100px;
+    @media screen and (width < 768px){
+        padding: 40px 50px;
+
+    }
+
+    .logo{
+        a{
+            color: white;
+            font-size: 25px;
+            font-style: italic;
+        }
+    }
+    .menu{
+        a{
+            padding: 0 10px;
+            margin: 0 5px;
+            color: white;
+
+            @media screen and (width < 768px) {
+                display: none;
+            }
+            
+        }
+    }
+}
+
+main#main{
+    .banner{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #1d4030;
+        padding: 40px 100px;
+        
+        @media screen and (width < 768px){
+        padding: 40px 50px;
+        }
+        .parte-izquierda{
+            width: 25%;
+            .navidad26{
+                text-transform: uppercase;
+                color: #c9a45c;
+                padding-bottom: 1%;
+            }
+            h2{
+                font-size: 80px;
+                color: white;
+                span{
+                    color: #c9a45c;
+                    font-style: italic;
+                }
+            }
+            p{
+                font-family: var(--font-sans);
+                color: whitesmoke;
+                padding: 2%;
+                padding-bottom: 5%;
+            }
+            button{
+                border: 1px solid #c9a45c;
+                background-color: #c9a45c;
+                color: black;
+                font-weight: bold;
+                border-radius: 30px;
+                padding: 2%;
+            }
+        }
+        .parte-derecha{
+            img{
+                max-width: 70%;
+            }
+        }
+    }
+
+    .coleccion{
+        background-color: #f6f1e8;
+        .parte-arriba{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 3%;
+            p{
+                text-transform: uppercase;
+                color: #9e2a2f;
+                font-weight: bold;
+                padding-bottom: 1%;
+            }
+            h3{
+                font-size: 30px;
+                color: #1d4030;
+            }
+        }
+        .parte-abajo{
+            display: flex;
+            justify-content: space-between;
+            padding: 40px 100px;
+
+            article{
+                text-align: center;
+                img{
+                    border: 1px solid #ede5d6 ;
+                    background-color: #ede5d6;
+                    border-top-right-radius: 50%;
+                    border-top-left-radius: 50%;
+                    max-width: 60%;
+                }
+                h4{
+                    font-size: 15px;
+                    color: #1d4030;
+                    padding-top: 1%;
+                }
+                p{
+                    color: black;
+                    padding-top: 1%;
+                }
+                .precio{
+                    color: #9e2a2f;
+                    font-weight: bold;
+                    padding-top: 1%;
+                }
+            }
+        }
+    }
+
+    .metáfora{
+        background-color: #9e2a2f;
+        padding: 5%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        .frase{
+            .icono{
+                font-size: 15px;
+                padding-bottom: 3%;
+            }
+            width: 30%;
+            text-align: center;
+            color: white;
+            font-size: 30px;
+            font-style: italic;
+        }
+    }
+
+    .calendario{
+        background-color: #f6f1e8;
+        .parte-arriba{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 3%;
+            p{
+                text-transform: uppercase;
+                color: #9e2a2f;
+                font-weight: bold;
+                padding-bottom: 1%;
+            }
+            h3{
+                font-size: 30px;
+                color: #1d4030;
+            }
+        }
+        .parte-abajo{
+            display: flex;
+            justify-content: space-around;
+            padding: 40px 100px;
+            div>p{
+                border: 1px solid #ede5d6 ;
+                background-color: #ede5d6;
+                border-top-right-radius: 50%;
+                border-top-left-radius: 50%;
+                min-width: 100px;
+                min-height: 100px;
+                padding: 40px;
+            }
+        }
+    }
+}
